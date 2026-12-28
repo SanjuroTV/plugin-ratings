@@ -1,0 +1,37 @@
+{#- Ratings & recommendations (admins): its sidebar item, and the gear on Plugins › Manage. Every size: one column
+    of panels.
+    On a phone the switch stays beside its text, which wraps. It saves as it changes (`data-autosave`); without script, Save sits under the panels. -#}
+{% extends "layout.html" %}
+{% from "_macros.html" import csrf, page_head, page_tabs %}
+
+{% block title %}Ratings & recommendations{% endblock %}
+
+{% block main %}
+  <main class="library adm pl">
+    {{ page_head("Ratings & recommendations", "<b>Not for me</b>, <b>Like</b> and <b>Love</b> on every title, and what each person is offered from them." | safe) }}
+    {{ page_tabs([(url_for('ratings.queue'), 'More like this', false), (url_for('ratings.settings'), 'Settings', true)], 'Ratings & recommendations') }}
+    <form method="post" class="cap-settings" data-autosave>
+      {{ csrf() }}
+      <section class="adm-panel" aria-labelledby="built-h">
+        <h2 id="built-h">Recommendations</h2>
+        <p class="adm-sub">{{ status }} <b>For you</b> and <b>Because you liked</b> on <b>Home</b> are built from what each person rates and finishes.</p>
+      </section>
+      <section class="adm-panel cap-switch-row" aria-labelledby="featured-h">
+        <div>
+          <h2 id="featured-h">Featured items</h2>
+          <p class="adm-sub" id="featured-d"><span data-when-on>On: the <b>Movies</b> and <b>Series</b> carousels start with each person’s own recommendations that can make a header, and the day’s featured picks fill the rest.</span><span data-when-off>Off: everyone’s carousels show the day’s featured picks. <b>For you</b> and <b>Because you liked</b> stay on <b>Home</b>.</span></p>
+        </div>
+        <input type="checkbox" class="cap-switch" role="switch" name="featured" value="1"{% if featured %} checked{% endif %} aria-labelledby="featured-h" aria-describedby="featured-d">
+      </section>
+      <section class="adm-panel" aria-labelledby="similar-h">
+        <h2 id="similar-h">More like this</h2>
+        <p class="adm-sub">Each movie’s and series’ page shows the titles that share the most people with it, and <b>Because you liked</b> uses the same lists. They’re built at night, for new titles and for titles whose details changed.</p>
+      </section>
+      <div class="admin-end">
+        <button type="submit" class="md-btn" name="rebuild" value="1">Build every list again</button>
+        <noscript><button type="submit" class="md-btn primary">Save</button></noscript>
+      </div>
+    </form>
+
+  </main>
+{% endblock %}

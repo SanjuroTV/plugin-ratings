@@ -1,0 +1,26 @@
+/* Not for me, Like and Love, in the row under a title (templates/ratings/_rating.html): one pill of three buttons, 40 px
+   high (44 px on touch). The one chosen says so; on a phone they're icons only. The buttons' colors and hover come from the
+   core's `.watch-actions`. */
+.watch-actions .ratings-buttons { display: inline-flex; align-items: stretch; margin: 0; border-radius: 999px; background: var(--e-soft); }
+.watch-actions .ratings-buttons button { --act: transparent; border-radius: 0; min-height: 40px; padding: 0 12px; gap: 8px; }
+.watch-actions .ratings-buttons button:first-of-type { border-radius: 999px 0 0 999px; padding-left: 16px; }
+.watch-actions .ratings-buttons button:last-of-type { border-radius: 0 999px 999px 0; padding-right: 16px; }
+.watch-actions .ratings-buttons button + button { box-shadow: inset 1px 0 0 color-mix(in srgb, var(--e-ink) 16%, transparent); }
+.watch-actions .ratings-buttons button[aria-pressed="true"] { --act: var(--e-ink); box-shadow: none; }
+.ratings-buttons .ratings-done { display: none; }
+.ratings-buttons button[aria-pressed="true"] .ratings-done { display: inline; }
+@media (hover: none) {
+  .watch-actions .ratings-buttons button { min-height: 44px; }
+}
+@media (max-width: 760px) {
+  .watch-actions .ratings-buttons button { min-height: 44px; padding: 0 14px; }
+  .watch-actions .ratings-buttons button:first-of-type { padding-left: 16px; }
+  .watch-actions .ratings-buttons button:last-of-type { padding-right: 16px; }
+  .ratings-buttons button[aria-pressed="true"] .ratings-done { display: none; }
+}
+/* Small phones: tighter, so the row still fits on one line at 360 px (each target stays 44 px tall, 40+ wide). */
+@media (max-width: 640px) {
+  .watch-actions .ratings-buttons button { padding: 0 11px; }
+  .watch-actions .ratings-buttons button:first-of-type { padding-left: 13px; }
+  .watch-actions .ratings-buttons button:last-of-type { padding-right: 13px; }
+}

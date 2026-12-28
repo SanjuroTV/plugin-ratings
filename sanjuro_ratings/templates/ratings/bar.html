@@ -1,0 +1,4 @@
+{% from "ratings/_rating.html" import rating_form %}
+{% from "_plugins.html" import script %}
+{#- The buttons under a video's or a series' title (the core's `watch_bar` and `series_bar` slots). -#}
+{{ rating_form(rating, target, ref) }}{{ script('ratings', 'js/rating.js') }}
