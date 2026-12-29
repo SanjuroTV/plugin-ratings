@@ -57,6 +57,9 @@ rows without waiting for the night.
 1. Change `VERSION` in `sanjuro_ratings/__init__.py`, and commit.
 2. Tag the commit `v` and the version (`v1.0.1`), and push the tag.
 
+The release's notes are the titles of the pull requests since the one before that changed the plugin itself. People read
+them when they're offered the update, so write those titles for them.
+
 The **Release** workflow makes `ratings-<version>.zip` and publishes the release with it attached. Sanjuro's list of plugins
 has it within about an hour.
 
