@@ -15,7 +15,7 @@ from . import models  # noqa: F401  (its tables, for the metadata)
 
 NAME = "ratings"
 # The release: `v` and this is its tag.
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def ctx():
@@ -87,7 +87,7 @@ PLUGIN = Plugin(
     version=VERSION,
     description="Not for me, Like and Love on every title, For you and Because you liked rows on Home, and each person’s own picks first in the Movies and Series carousels.",
     in_short={"watching": "To suggest titles to each person. It doesn’t go online."},
-    api="1.1",
+    api="1.4",
     license="Apache-2.0",
     package=__name__,
     tables=(

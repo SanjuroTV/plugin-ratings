@@ -14,6 +14,19 @@ own library: it doesn't go online.
 In Sanjuro, an admin installs it from **Library → Plugins → Browse**. The first suggestions are there after the next night, for
 anyone who has rated or finished something.
 
+## In the API
+
+Sanjuro's API is described in its `docs/api.md`. While this plugin is on, it adds:
+
+- **`plugins.ratings.rating`** in `GET /api/v1/videos/<id>` and `GET /api/v1/series/<id>`: this person's rating,
+  `{"value": "down" | "up" | "love" | null, "of": "video" | "series", "title"}`. An episode is never rated itself: `of` is
+  `series` and `title` the series'. `rating` is `null` for a hidden video.
+- **`POST /api/v1/rating`** with `{"video": id}` or `{"series": id}`, and `"value"`: `"down"` (Not for me), `"up"` (Like),
+  `"love"` (Love), or `null` to clear it. Returns `{"value", "of", "title"}`.
+- **Rows** in `GET /api/v1/home`: kind `for_you`, and up to two of kind `because`, each like its `anchor`.
+- **A shelf** on a movie's, another video's or a series' page: `more_like_this`, the titles most like it, best first. It's there
+  with three or more.
+
 ## What's here
 
 | Path | What it is |

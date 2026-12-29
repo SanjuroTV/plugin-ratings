@@ -115,11 +115,11 @@ def watch_data(ctx, db, video):
 
 
 def series_data(ctx, db, series):
-    """The series page's `series.rating`: one primary-key read."""
+    """The series page's `rating`, as the watch page's: one primary-key read."""
     if ctx.profile_id is None:
         return {}
     value = ratings.get(db, ctx.profile_id, "series", series.id)
-    return {"series": {"rating": ratings.describe(value, "series", series.title)}}
+    return {"rating": ratings.describe(value, "series", series.title)}
 
 
 def watch_shelf(ctx, db, video, profile_id):
@@ -133,14 +133,20 @@ def series_shelf(ctx, db, series, profile_id):
     return similar.shelf_items(db, "series", series.id, profile_id)
 
 
-def watch_bar(ctx, db, video, page=None, **_page):
-    """The buttons under a video's title: what `watch_data` found."""
-    found = (page or {}).get("rating")
+def _found(page):
+    """What `watch_data` or `series_data` found for this page: Sanjuro keeps it under the plugin's name."""
+    return page["plugins"].get("ratings", {}).get("rating")
+
+
+def watch_bar(ctx, db, video, page, **_page):
+    """The buttons under a video's title."""
+    found = _found(page)
     return {"rating": found, "target": "video", "ref": video["id"]} if found else None
 
 
-def series_bar(ctx, db, series, **_page):
-    found = series.get("rating")
+def series_bar(ctx, db, series, page, **_page):
+    """The buttons under a series' title."""
+    found = _found(page)
     return {"rating": found, "target": "series", "ref": series["id"]} if found else None
 
 

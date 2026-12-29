@@ -142,8 +142,9 @@ def test_the_api_rates_and_shows_ratings(site):
     assert api.post("/api/v1/rating", json={"video": episode, "value": "down"}, headers=headers).json == {
         "value": "down", "of": "series", "title": "The Wire",
     }  # fmt: skip
-    assert api.get(f"/api/v1/videos/{episode}", headers=headers).json["rating"]["value"] == "down"
-    assert api.get(f"/api/v1/series/{ref(site, 'series', site.wire)}", headers=headers).json["series"]["rating"]["value"] == "down"
+    assert api.get(f"/api/v1/videos/{episode}", headers=headers).json["plugins"]["ratings"]["rating"]["value"] == "down"
+    series = api.get(f"/api/v1/series/{ref(site, 'series', site.wire)}", headers=headers).json
+    assert series["plugins"]["ratings"]["rating"]["value"] == "down"
     assert api.post("/api/v1/rating", json={"series": ref(site, "series", site.wire), "value": None}, headers=headers).json["value"] is None
     assert api.post("/api/v1/rating", json={"video": episode, "value": "meh"}, headers=headers).status_code == 400
     assert api.post("/api/v1/rating", json={"value": "up"}, headers=headers).status_code == 400
@@ -515,7 +516,7 @@ def test_off_it_leaves_every_page(site):
     token = site.test_client().post("/api/v1/session", json={"identifier": "bob@example.com", "password": PASSWORD}).json["token"]
     headers = {"Authorization": f"Bearer {token}"}
     assert site.test_client().post("/api/v1/rating", json={"video": ref(site, "video", ikiru), "value": "up"}, headers=headers).status_code == 404
-    assert "rating" not in site.test_client().get(f"/api/v1/videos/{ref(site, 'video', ikiru)}", headers=headers).json
+    assert site.test_client().get(f"/api/v1/videos/{ref(site, 'video', ikiru)}", headers=headers).json["plugins"] == {}
     with site.app_context():
         assert site.films["Heat"] in featured.for_viewer(get_db(), "movies", uid(site, "bob"), limit=20)  # Not for me is its
 
